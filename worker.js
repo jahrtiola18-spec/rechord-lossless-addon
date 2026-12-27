@@ -118,7 +118,16 @@ export default {
         const file = (meta.files || []).find(f => f.name === filename);
         if (!file) return json({ error: "FLAC file not found" }, 404);
         const target = `${IA}/download/${encodeURIComponent(identifier)}/${filename.split("/").map(encodeURIComponent).join("/")}`;
-        return Response.redirect(target, 302);
+        return json({
+          url: target,
+          format: "flac",
+          quality: "Creative Commons / public-domain FLAC",
+          codec: "flac",
+          container: "flac",
+          manifest: "none",
+          encrypted: false,
+          audioQuality: "LOSSLESS"
+        });
       } catch {
         return json({ error: "Could not resolve this licensed FLAC" }, 404);
       }
